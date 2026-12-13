@@ -54,21 +54,25 @@ AfriStockAI-DSA3900/
 
 **Not included:** the raw price files (investing.com terms limit redistribution), and the cleaned data and trained model files, which the notebook regenerates.
 
-## Run locally
+## Run the dashboard
+
+The results tables are included in this repository, so the dashboard runs without re-running the models.
 
 ```bash
 git clone https://github.com/PatriciaKiarie04/AfriStockAI-DSA3900.git
 cd AfriStockAI-DSA3900
 pip install -r requirements.txt
-```
-
-1. Obtain daily price history for `MTNN.LG` and `NPN.JO` (investing.com or Yahoo Finance CSV export) and place the files where the notebook expects them.
-2. Open `AfriStockAI_Implementation.ipynb` and run all cells. This rebuilds the cleaned data, models and results.
-3. Launch the dashboard:
-
-```bash
 python -m streamlit run streamlit_app.py
 ```
+
+The price-and-sentiment panel needs the cleaned data files, which are not included. Without them that panel shows "Feature file not found" and everything else works.
+
+## Re-run the full pipeline
+
+1. Open `AfriStockAI_Implementation.ipynb` in Google Colab.
+2. Upload the daily price files for `MTNN.LG` and `NPN.JO` (investing.com or Yahoo Finance CSV export) when the notebook asks.
+3. Run all cells. This rebuilds the cleaned data, models and results, and the last cell downloads `AfriStockAI_project.zip`.
+4. Unzip it next to `streamlit_app.py` and reload the dashboard.
 
 ## About the pilot file
 
@@ -76,7 +80,7 @@ python -m streamlit run streamlit_app.py
 
 ## Tech stack
 
-Python · pandas · NumPy · scikit-learn (Random Forest) · XGBoost · TensorFlow/Keras (LSTM) · SHAP · Streamlit · Matplotlib
+Python · pandas · NumPy · scikit-learn (Random Forest) · XGBoost · LSTM · SHAP · Streamlit · Matplotlib
 
 ## AI assistance
 
