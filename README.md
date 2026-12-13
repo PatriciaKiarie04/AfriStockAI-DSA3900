@@ -1,103 +1,87 @@
 # AfriStockAI-DSA3900
-Hybrid ML dashboard for African stock market prediction
-# 📈 AfriStockAI — African Stock Market Prediction Dashboard
 
-> **DSA 3900 Implementation Semester** · USIU-Africa  
-> Patricia Njeri Kiarie — Student ID 669781
+Does news sentiment improve next-day stock direction prediction on African exchanges? A Baseline vs Hybrid machine-learning comparison on MTN Nigeria (NGX) and Naspers (JSE).
 
----
-
-##  Research Overview
-
-This project investigates whether adding **NLP news sentiment scores** to classical technical indicators improves next-day stock movement prediction on African exchanges (NGX & JSE).
-
-**Research Question:**  
-*Does a Hybrid ML model (technical indicators + news sentiment) outperform a Baseline model (technical indicators only) for binary stock direction classification on African markets?*
-
-**Stocks studied:**
-- 🇳🇬 MTN Nigeria — Nigerian Exchange (MTNN.LG)
-- 🇿🇦 Naspers — Johannesburg Stock Exchange (NPN.JO)
+> **DSA 3900 / DSA 4900 Research Project** · USIU-Africa
+> Patricia Njeri Kiarie (ID 669781) · Supervisor: Gabriel Okello · Fall Semester 2026
 
 ---
 
-##  Experimental Design
+## Research question
 
-| | Treatment A — Baseline | Treatment B — Hybrid |
+Does a Hybrid model (technical indicators + news sentiment) outperform a Baseline model (technical indicators only) for binary next-day stock direction classification on African markets?
+
+**Stocks:** MTN Nigeria, Nigerian Exchange (`MTNN.LG`) · Naspers, Johannesburg Stock Exchange (`NPN.JO`)
+
+## Experimental design
+
+| | Treatment A: Baseline | Treatment B: Hybrid |
 |---|---|---|
-| **Features** | 8 technical indicators | 8 technical indicators + NLP sentiment |
-| **Algorithms** | RF · XGBoost · LSTM | RF · XGBoost · LSTM |
-| **Split** | 80/20 chronological (no shuffle) | 80/20 chronological (no shuffle) |
-| **Target** | Binary: Up (1) / Down (0) next-day close | Same |
+| Features | 8 technical indicators | 8 technical indicators + news sentiment |
+| Algorithms | Random Forest, XGBoost, LSTM | Random Forest, XGBoost, LSTM |
+| Split | Chronological (no shuffling) | Chronological (no shuffling) |
+| Target | Next-day close Up (1) / Down (0) | Same |
 
-**Total model variants:** 6 (3 algorithms × 2 treatments)
+6 models per stock. Indicators: `SMA_5`, `SMA_20`, `EMA_10`, `RSI_14`, `MACD`, `MACD_Signal`, `BB_Width`, `Volume_Change`.
 
-### Technical Indicators Used
-`SMA_5` · `SMA_20` · `EMA_10` · `RSI_14` · `MACD` · `MACD_Signal` · `BB_Width` · `Volume_Change`
+Success criteria were fixed before testing: test AUC ≥ 0.65, F1 ≥ 0.60, 95% bootstrap interval lower bound above 0.5, and a sensitivity drop of at most 0.03.
 
----
+## Results (real data, 2 Jan 2024 to 3 Dec 2026)
 
-##  Pilot Study Results
+| Stock | Selected model | Test AUC (95% CI) | F1 | Persistence benchmark AUC |
+|---|---|---|---|---|
+| MTNN.LG | Random Forest, Hybrid | 0.403 (0.282 to 0.521) | 0.252 | 0.582 |
+| NPN.JO | LSTM, Baseline | 0.502 (0.408 to 0.597) | 0.627 | 0.426 |
 
-Results averaged across both stocks (252 trading days simulation, 80/20 chronological split):
+- **No model met the pre-registered criteria.**
+- On MTN, a simple "tomorrow repeats today" rule scored a higher AUC than every trained model.
+- On Naspers, the F1 of 0.627 only matches always predicting "Up" (0.628), so it shows no skill.
+- **Sentiment was not tested.** The GDELT free API blocked every collection attempt (HTTP 429), so the sentiment column was constant zero. The near-identical Baseline and Hybrid results reflect that, and the sentiment hypothesis remains open. The dashboard shows a warning when real sentiment is missing.
 
-| Model | Treatment | Accuracy | Precision | Recall | F1-Score |
-|---|---|---|---|---|---|
-| **Random Forest** | **Hybrid B** ✦ | **0.7660** | **0.6791** | **0.8812** | **0.7658** |
-| **XGBoost** | **Hybrid B** | **0.7660** | **0.6932** | **0.8318** | **0.7552** |
-| LSTM | Hybrid B | 0.5000 | 0.4530 | 0.7141 | 0.5526 |
-| LSTM | Baseline A | 0.5106 | 0.4608 | 0.6941 | 0.5518 |
-| Random Forest | Baseline A | 0.4574 | 0.4283 | 0.7236 | 0.5370 |
-| XGBoost | Baseline A | 0.4255 | 0.4126 | 0.6930 | 0.5140 |
+Full tables, robustness checks and discussion are in the project report.
 
-**Key finding:** RF Hybrid and XGBoost Hybrid both achieve **76.6% accuracy** — a +29–34 percentage point improvement over Baseline variants, confirming that news sentiment is a meaningful signal for African stock direction prediction.
-
----
-
-## 🗂 Project Structure
+## Repository contents
 
 ```
 AfriStockAI-DSA3900/
-├── streamlit_app.py        # Interactive Streamlit dashboard
-├── simulate_pilot_v2.py    # Full pilot simulation (6 models × 2 stocks)
-├── requirements.txt        # Python dependencies
+├── AfriStockAI_Implementation.ipynb   # Full pipeline: data checks, features, models, evaluation
+├── AfriStockAI_project/results/       # Output tables (test results, bootstrap intervals, sensitivity, SHAP)
+├── streamlit_app.py                   # Dashboard
+├── simulate_pilot_v2.py               # Simulated-data pilot (code check only, not evidence)
+├── requirements.txt
 └── README.md
 ```
 
----
+**Not included:** the raw price files (investing.com terms limit redistribution), and the cleaned data and trained model files, which the notebook regenerates.
 
-##  Run Locally
+## Run locally
 
 ```bash
-# 1. Clone the repo
 git clone https://github.com/PatriciaKiarie04/AfriStockAI-DSA3900.git
 cd AfriStockAI-DSA3900
+pip install -r requirements.txt
+```
 
-# 2. Install dependencies
-pip install streamlit pandas numpy matplotlib scikit-learn xgboost
+1. Obtain daily price history for `MTNN.LG` and `NPN.JO` (investing.com or Yahoo Finance CSV export) and place the files where the notebook expects them.
+2. Open `AfriStockAI_Implementation.ipynb` and run all cells. This rebuilds the cleaned data, models and results.
+3. Launch the dashboard:
 
-# 3. Launch dashboard
+```bash
 python -m streamlit run streamlit_app.py
 ```
 
----
+## About the pilot file
 
-##  Tech Stack
+`simulate_pilot_v2.py` is an early simulated-data pilot used only to test the code. Its sentiment is generated from the next day's return, so a Hybrid advantage is built into it by design. **Its results are not evidence** and are not used in the project's findings.
 
-| Layer | Tools |
-|---|---|
-| Dashboard | Streamlit |
-| ML Models | scikit-learn (Random Forest) · XGBoost · NumPy SimpleRNN (LSTM proxy) |
-| Data Simulation | GBM with regime switching (bull/choppy/bear) |
-| Sentiment | Correlated NLP score (pilot) → Reuters RSS + Google News (full study) |
-| Visualisation | Matplotlib · SHAP feature importance |
-| Data Sources | Yahoo Finance (`yfinance`) · Reuters RSS · Google News |
+## Tech stack
 
----
+Python · pandas · NumPy · scikit-learn (Random Forest) · XGBoost · TensorFlow/Keras (LSTM) · SHAP · Streamlit · Matplotlib
 
-##  Disclaimer
+## AI assistance
 
-This is an **educational prototype** built as part of the DSA 3900 Implementation Semester at USIU-Africa. It uses **simulated data** for the pilot study. Results are not intended as financial advice.
+AI assistance (Claude, Anthropic) was used for code, drafting and charts. Each use is recorded in the AI-use log in Appendix F of the project report.
 
----
+## Disclaimer
 
-*Built with Python · Streamlit · scikit-learn · XGBoost*
+An educational research project. Not financial advice.
