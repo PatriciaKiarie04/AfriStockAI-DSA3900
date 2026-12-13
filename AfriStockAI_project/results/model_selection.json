@@ -1,0 +1,15 @@
+{
+  "per_ticker": {
+    "MTNN.LG": "RF_Hybrid",
+    "NPN.JO": "LSTM_Baseline"
+  },
+  "primary_model_across_stocks": "LSTM_Baseline",
+  "mean_CV_AUC": {
+    "LSTM_Baseline": 0.516,
+    "LSTM_Hybrid": 0.515,
+    "RF_Baseline": 0.504,
+    "RF_Hybrid": 0.5,
+    "XGB_Baseline": 0.458,
+    "XGB_Hybrid": 0.458
+  }
+}

@@ -1,0 +1,11 @@
+ticker,model,seed,AUC
+MTNN.LG,RF_Hybrid,0,0.3953
+MTNN.LG,RF_Hybrid,1,0.3815
+MTNN.LG,RF_Hybrid,2,0.4211
+MTNN.LG,RF_Hybrid,3,0.3487
+MTNN.LG,RF_Hybrid,42,0.4029
+NPN.JO,LSTM_Baseline,0,0.404
+NPN.JO,LSTM_Baseline,1,0.5193
+NPN.JO,LSTM_Baseline,2,0.5033
+NPN.JO,LSTM_Baseline,3,0.4496
+NPN.JO,LSTM_Baseline,42,0.5023

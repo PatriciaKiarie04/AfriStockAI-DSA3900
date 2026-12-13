@@ -1,0 +1,13 @@
+ticker,model,CV_AUC,CV_AUC_sd,CV_F1,CV_Acc,inner_CV_AUC,best_params,CV_AUC_default,tuning_gain
+MTNN.LG,LSTM_Baseline,0.509,0.046,0.043,0.628,0.541,"{""units"": 16, ""window"": 10}",0.506,0.003
+MTNN.LG,LSTM_Hybrid,0.508,0.045,0.042,0.626,0.542,"{""units"": 16, ""window"": 10}",0.507,0.001
+MTNN.LG,RF_Baseline,0.516,0.092,0.113,0.698,0.502,"{""max_depth"": 10, ""min_samples_leaf"": 5, ""n_estimators"": 100}",0.507,0.009
+MTNN.LG,RF_Hybrid,0.532,0.148,0.121,0.598,0.51,"{""max_depth"": null, ""min_samples_leaf"": 5, ""n_estimators"": 100}",0.49,0.042
+MTNN.LG,XGB_Baseline,0.441,0.102,0.079,0.698,0.536,"{""learning_rate"": 0.01, ""max_depth"": 5, ""n_estimators"": 200}",0.479,-0.038
+MTNN.LG,XGB_Hybrid,0.441,0.102,0.079,0.698,0.536,"{""learning_rate"": 0.01, ""max_depth"": 5, ""n_estimators"": 200}",0.479,-0.038
+NPN.JO,LSTM_Baseline,0.522,0.043,0.406,0.48,0.528,"{""units"": 32, ""window"": 5}",0.506,0.016
+NPN.JO,LSTM_Hybrid,0.522,0.044,0.406,0.48,0.528,"{""units"": 32, ""window"": 5}",0.505,0.017
+NPN.JO,RF_Baseline,0.491,0.059,0.526,0.493,0.506,"{""max_depth"": 10, ""min_samples_leaf"": 1, ""n_estimators"": 100}",0.486,0.005
+NPN.JO,RF_Hybrid,0.469,0.044,0.497,0.482,0.507,"{""max_depth"": null, ""min_samples_leaf"": 1, ""n_estimators"": 100}",0.476,-0.007
+NPN.JO,XGB_Baseline,0.476,0.079,0.514,0.478,0.486,"{""learning_rate"": 0.01, ""max_depth"": 5, ""n_estimators"": 200}",0.512,-0.036
+NPN.JO,XGB_Hybrid,0.476,0.079,0.514,0.478,0.486,"{""learning_rate"": 0.01, ""max_depth"": 5, ""n_estimators"": 200}",0.512,-0.036

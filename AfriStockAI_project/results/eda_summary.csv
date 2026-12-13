@@ -1,0 +1,3 @@
+ticker,rows,up_share_pct,daily_return_mean_pct,daily_return_sd_pct,spearman_sentiment_vs_next_return,p_value
+MTNN.LG,706,22.7,0.173,2.528,,
+NPN.JO,712,50.0,0.026,2.098,,

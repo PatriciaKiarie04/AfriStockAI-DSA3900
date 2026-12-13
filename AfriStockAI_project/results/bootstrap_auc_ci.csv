@@ -1,0 +1,13 @@
+ticker,model,AUC,CI_low,CI_high,beats_chance
+MTNN.LG,RF_Baseline,0.408,0.288,0.524,False
+MTNN.LG,RF_Hybrid,0.403,0.282,0.521,False
+MTNN.LG,XGB_Baseline,0.348,0.244,0.451,False
+MTNN.LG,XGB_Hybrid,0.348,0.244,0.451,False
+MTNN.LG,LSTM_Baseline,0.449,0.333,0.572,False
+MTNN.LG,LSTM_Hybrid,0.452,0.336,0.575,False
+NPN.JO,RF_Baseline,0.494,0.396,0.587,False
+NPN.JO,RF_Hybrid,0.473,0.376,0.569,False
+NPN.JO,XGB_Baseline,0.494,0.394,0.592,False
+NPN.JO,XGB_Hybrid,0.494,0.394,0.592,False
+NPN.JO,LSTM_Baseline,0.502,0.408,0.597,False
+NPN.JO,LSTM_Hybrid,0.502,0.408,0.597,False

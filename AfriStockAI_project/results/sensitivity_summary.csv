@@ -1,0 +1,3 @@
+ticker,model,test_AUC,worst_dropout_change,most_important_by_dropout,sub_period_AUC_gap,seed_AUC_mean,seed_AUC_sd,lowest_AUC_any_test,robust
+MTNN.LG,RF_Hybrid,0.403,-0.082,MACD,0.193,0.39,0.027,0.296,False
+NPN.JO,LSTM_Baseline,0.502,-0.045,MACD,0.042,0.476,0.048,0.404,False

@@ -1,0 +1,7 @@
+,Pilot_Accuracy,Real_Accuracy,Pilot_F1,Real_F1,Accuracy_change
+RF_Baseline,0.457,0.434,0.537,0.398,-0.023
+RF_Hybrid,0.766,0.399,0.766,0.407,-0.367
+XGB_Baseline,0.426,0.573,0.514,0.304,0.147
+XGB_Hybrid,0.766,0.573,0.755,0.304,-0.193
+LSTM_Baseline,0.511,0.626,0.552,0.314,0.115
+LSTM_Hybrid,0.5,0.626,0.553,0.314,0.126

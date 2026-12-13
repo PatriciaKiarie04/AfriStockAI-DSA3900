@@ -1,0 +1,10 @@
+*.zip
+MTNN.LG.csv
+NPN.JO.csv
+data/
+models/
+AfriStockAI_project/AfriStockAI_project/
+AfriStockAI_project/streamlit_app.py
+.venv/
+__pycache__/
+.ipynb_checkpoints/

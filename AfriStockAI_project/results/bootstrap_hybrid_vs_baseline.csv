@@ -1,0 +1,7 @@
+ticker,algorithm,AUC_diff_Hybrid_minus_Baseline,CI_low,CI_high,share_of_resamples_hybrid_better,significant_at_95
+MTNN.LG,RF,-0.005,-0.08,0.072,0.438,False
+MTNN.LG,XGB,0.0,0.0,0.0,0.0,False
+MTNN.LG,LSTM,0.003,-0.001,0.009,0.904,False
+NPN.JO,RF,-0.02,-0.098,0.056,0.312,False
+NPN.JO,XGB,0.0,0.0,0.0,0.0,False
+NPN.JO,LSTM,0.0,0.0,0.0,0.0,False

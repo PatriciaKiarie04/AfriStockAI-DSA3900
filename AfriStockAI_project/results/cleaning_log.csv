@@ -1,0 +1,11 @@
+ticker,rule,rows_removed
+MTNN.LG,duplicate dates,0
+MTNN.LG,missing / non-positive prices,0
+MTNN.LG,High < Low,0
+MTNN.LG,zero-volume days,0
+MTNN.LG,TOTAL,0
+NPN.JO,duplicate dates,0
+NPN.JO,missing / non-positive prices,0
+NPN.JO,High < Low,0
+NPN.JO,zero-volume days,0
+NPN.JO,TOTAL,0
